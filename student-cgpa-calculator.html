@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Free Student CGPA Calculator Centre. Calculate cumulative GPA using semester GPA and credit hours.">
+    <title>Student CGPA Calculator Centre</title>
+
+    <style>
+        :root {
+            --blue: #315efb;
+            --ink: #222936;
+            --muted: #687384;
+            --line: #e7eaf0
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(#fff, #f2f3f5);
+            color: var(--ink);
+            font: 15px/1.65 Inter, system-ui, Arial, sans-serif
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: #ffffffed;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+            z-index: 10
+        }
+
+        .nav {
+            max-width: 1050px;
+            margin: auto;
+            padding: 13px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-weight: 850;
+            font-size: 14px;
+            line-height: 1.15
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(140deg, #315efb, #8299ff);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 21px
+        }
+
+        .links {
+            display: flex;
+            gap: 20px;
+            align-items: center
+        }
+
+        .links a {
+            font-size: 13px;
+            font-weight: 700;
+            color: #596373
+        }
+
+        .links a.active {
+            color: var(--blue)
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 38px 20px 60px
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        .hero {
+            text-align: center;
+            padding: 15px 8px 25px
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #edf1ff;
+            color: #3152c7;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .6px
+        }
+
+        h1 {
+            font-size: clamp(31px, 5vw, 46px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin: 16px 0 10px
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--muted)
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: clamp(19px, 3vw, 29px);
+            box-shadow: 0 12px 35px #1d2a400b;
+            margin-bottom: 25px
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: start;
+            margin-bottom: 19px
+        }
+
+        h2 {
+            font-size: 23px;
+            line-height: 1.3;
+            letter-spacing: -.5px;
+            margin: 0 0 7px
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 23px 0 7px
+        }
+
+        .muted,
+        p {
+            color: var(--muted)
+        }
+
+        .head p {
+            margin: 0;
+            font-size: 13px
+        }
+
+        .tag {
+            background: #edf1ff;
+            color: #3152c7;
+            border-radius: 99px;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 750;
+            color: #465061
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce1e8;
+            border-radius: 10px;
+            background: white;
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #7892ff;
+            box-shadow: 0 0 0 3px #315efb17
+        }
+
+        .note {
+            margin-top: 14px;
+            padding: 13px 15px;
+            background: #f5f7ff;
+            border: 1px solid #e3e9ff;
+            border-radius: 11px;
+            font-size: 12px;
+            color: #536078
+        }
+
+        .note strong {
+            color: #2949b9
+        }
+
+        .small {
+            font-size: 11px;
+            color: #8b94a2;
+            margin-top: 7px
+        }
+
+        .semhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 24px 0 10px
+        }
+
+        .semhead h3 {
+            margin: 0;
+            font-size: 16px
+        }
+
+        .rows {
+            display: grid;
+            gap: 10px
+        }
+
+        .sem {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 11px;
+            align-items: end;
+            padding: 13px;
+            border: 1px solid #edf0f4;
+            background: #fafbfc;
+            border-radius: 12px
+        }
+
+        .semname {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 6px
+        }
+
+        .sem label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #707a89;
+            display: block;
+            margin-bottom: 5px
+        }
+
+        .sem input {
+            padding: 10px
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 15px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--blue);
+            color: white
+        }
+
+        .soft {
+            background: #edf1ff;
+            color: #3152c7
+        }
+
+        .del {
+            background: #fff0f0;
+            color: #bf4848
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 17px;
+            flex-wrap: wrap
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 19px;
+            background: linear-gradient(130deg, #eff3ff, #f8faff);
+            border: 1px solid #dfe7ff;
+            border-radius: 14px
+        }
+
+        .result.show {
+            display: block
+        }
+
+        .rlabel {
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 850;
+            color: #68758f
+        }
+
+        .rnum {
+            font-size: 40px;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #294bc9
+        }
+
+        .warning {
+            margin-top: 16px;
+            padding: 13px 15px;
+            border-left: 3px solid #dfa83e;
+            background: #fff9ed;
+            color: #705b31;
+            border-radius: 8px;
+            font-size: 12px
+        }
+
+        .formula {
+            text-align: center;
+            background: #f7f8fa;
+            border: 1px solid #e7ebf1;
+            padding: 16px;
+            border-radius: 11px;
+            font: 14px ui-monospace, monospace;
+            color: #303b4b;
+            margin: 14px 0
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .step {
+            border: 1px solid #eceff3;
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .step b {
+            font-size: 13px
+        }
+
+        .step p {
+            font-size: 12px;
+            margin: 5px 0 0
+        }
+
+        .faq {
+            border-top: 1px solid #edf0f4;
+            padding: 13px 0
+        }
+
+        .faq summary {
+            font-weight: 750;
+            font-size: 14px;
+            cursor: pointer
+        }
+
+        .faq p {
+            font-size: 13px;
+            margin: 7px 0 0
+        }
+
+        .article {
+            max-width: 850px;
+            margin: auto
+        }
+
+        .article h1 {
+            font-size: 35px
+        }
+
+        .article h2 {
+            margin-top: 27px;
+            font-size: 21px
+        }
+
+        .article h3 {
+            font-size: 16px
+        }
+
+        .article p,
+        .article li {
+            font-size: 14px;
+            color: #5f6a79
+        }
+
+        .article ul {
+            padding-left: 22px
+        }
+
+        .updated {
+            font-size: 11px;
+            color: #8b94a2
+        }
+
+        .contactgrid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 18px
+        }
+
+        .contactbox {
+            background: #fafbfc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 17px
+        }
+
+        .contactbox p {
+            font-size: 12px
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical
+        }
+
+        .status {
+            font-size: 12px;
+            color: #687384;
+            margin-top: 8px
+        }
+
+        footer {
+            background: #202733;
+            color: #dce2eb;
+            padding: 34px 20px 18px
+        }
+
+        .foot {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 28px
+        }
+
+        .foot strong {
+            color: white
+        }
+
+        .foot p,
+        .foot a {
+            font-size: 12px;
+            color: #b9c2cf
+        }
+
+        .foot h4 {
+            font-size: 12px;
+            margin: 0 0 9px;
+            color: white
+        }
+
+        .footlinks {
+            display: grid;
+            gap: 7px
+        }
+
+        .copy {
+            max-width: 1000px;
+            margin: 22px auto 0;
+            border-top: 1px solid #3b4452;
+            padding-top: 13px;
+            color: #9ca7b6;
+            font-size: 11px
+        }
+
+        @media(max-width:680px) {
+            .nav {
+                padding: 11px 13px
+            }
+
+            .brand {
+                font-size: 11px
+            }
+
+            .logo {
+                width: 35px;
+                height: 35px
+            }
+
+            .links {
+                gap: 10px
+            }
+
+            .links a {
+                font-size: 10px
+            }
+
+            main {
+                padding: 27px 13px 45px
+            }
+
+            .fields,
+            .contactgrid {
+                grid-template-columns: 1fr
+            }
+
+            .sem {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .sem .delwrap {
+                grid-column: 1/-1;
+                text-align: right
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .foot {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .foot>div:first-child {
+                grid-column: 1/-1
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="nav">
+            <a class="brand" href="#home" data-page="home">
+                <span class="logo">S</span>
+                <span>STUDENT<br>CGPA<br>CALCULATOR CENTRE</span>
+            </a>
+
+            <div class="links">
+                <a href="#home" data-page="home" class="active">Home</a>
+                <a href="#calculator" data-page="home">Calculator</a>
+                <a href="#about" data-page="about">About</a>
+                <a href="#privacy" data-page="privacy">Privacy</a>
+                <a href="#contact" data-page="contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page active" id="page-home">
+
+            <div class="hero" id="home">
+                <span class="eyebrow">SIMPLE • FREE • STUDENT FRIENDLY</span>
+                <h1>Student CGPA Calculator Centre</h1>
+                <p>Calculate your Cumulative Grade Point Average from semester GPA and credit hours. Select a grading
+                    scale, add your semesters and get your weighted result in seconds.</p>
+            </div>
+
+            <section class="card" id="calculator">
+                <div class="head">
+                    <div>
+                        <h2>CGPA Calculator</h2>
+                        <p>Enter your GPA and total credits for each completed semester.</p>
+                    </div>
+                    <span class="tag">FREE TOOL</span>
+                </div>
+
+                <div class="fields">
+                    <div class="field">
+                        <label for="country">Select your country</label>
+                        <select id="country">
+                            <option>Pakistan</option>
+                            <option>India</option>
+                            <option>Bangladesh</option>
+                            <option>China</option>
+                            <option>Japan</option>
+                            <option>Australia</option>
+                            <option>United States</option>
+                            <option>Canada</option>
+                            <option>Germany</option>
+                            <option>France</option>
+                            <option>United Kingdom</option>
+                            <option>Italy</option>
+                            <option>Netherlands</option>
+                            <option>Spain</option>
+                            <option>Switzerland</option>
+                            <option>Ireland</option>
+                            <option>Norway</option>
+                            <option>Sweden</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="scale">Maximum GPA / grading scale</label>
+                        <select id="scale"></select>
+                    </div>
+                </div>
+
+                <div class="note" id="scaleNote"></div>
+
+                <div class="small">
+                    Example: Semester 1 GPA 3.50, Credits 15 · Semester 2 GPA 3.80, Credits 18
+                </div>
+
+                <div class="semhead">
+                    <h3>Your semesters</h3>
+                    <button class="btn soft" id="add">＋ Add semester</button>
+                </div>
+
+                <div class="rows" id="rows"></div>
+
+                <div class="actions">
+                    <button class="btn primary" id="calc">Calculate CGPA</button>
+                    <button class="btn soft" id="reset">Reset</button>
+                </div>
+
+                <div class="result" id="result" aria-live="polite">
+                    <div class="rlabel">YOUR CUMULATIVE GPA</div>
+                    <div class="rnum" id="rnum">0.00</div>
+                    <div class="small" id="rinfo"></div>
+                </div>
+
+                <div class="warning">
+                    This is a general educational calculator, not an official university evaluation.
+                    Grading rules and rounding may differ by institution. Use the scale and credit values shown on your
+                    own transcript.
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>What Is CGPA?</h2>
+                <p>CGPA stands for Cumulative Grade Point Average. It represents a student's overall academic
+                    performance across multiple semesters. A semester GPA describes one term, while CGPA combines
+                    results over time and considers the credit weight of each semester.</p>
+
+                <h3>How is CGPA calculated?</h3>
+                <p>Multiply each semester GPA by its semester credit total. Add the results, then divide by the total
+                    credits from all included semesters.</p>
+
+                <div class="formula">
+                    CGPA = Σ (Semester GPA × Semester Credits) ÷ Σ Semester Credits
+                </div>
+
+                <p><b>Example:</b> Semester 1 GPA is 3.50 with 15 credits; Semester 2 GPA is 3.80 with 18 credits.</p>
+
+                <div class="formula">
+                    [(3.50 × 15) + (3.80 × 18)] ÷ 33 = 3.66
+                </div>
+
+                <h3>3 simple steps to calculate your CGPA</h3>
+
+                <div class="steps">
+                    <div class="step">
+                        <b>1. Select a grading scale</b>
+                        <p>Choose your country and confirm your university's maximum GPA scale.</p>
+                    </div>
+
+                    <div class="step">
+                        <b>2. Enter semester details</b>
+                        <p>Add each semester's GPA and its total credit hours.</p>
+                    </div>
+
+                    <div class="step">
+                        <b>3. View your result</b>
+                        <p>Calculate the credit-weighted cumulative average.</p>
+                    </div>
+                </div>
+
+                <h3>GPA vs CGPA: what is the difference?</h3>
+                <p>GPA usually measures performance in one semester or term. CGPA represents the cumulative result
+                    across multiple semesters. Previous semester results remain part of the cumulative calculation.</p>
+
+                <h3>Why are credit hours important?</h3>
+                <p>Credits represent the academic weight of a semester or course. A semester with more credits
+                    contributes more to the overall weighted CGPA than a semester with fewer credits. Simply averaging
+                    semester GPAs may therefore give a different result.</p>
+
+                <h3>Where can I find semester GPA and credits?</h3>
+                <ul>
+                    <li><b>Official transcript:</b> often lists GPA and credit hours.</li>
+                    <li><b>Student portal:</b> may show term results and completed credits.</li>
+                    <li><b>Result card:</b> may include semester GPA and total credits.</li>
+                    <li><b>Academic office:</b> can clarify unclear credit values.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Frequently Asked Questions</h2>
+
+                <details class="faq">
+                    <summary>Can I calculate CGPA for multiple semesters?</summary>
+                    <p>Yes. Use Add Semester to create one entry for every completed semester. The calculator combines
+                        each GPA and credit total.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Can I use a 4.0, 5.0, 7.0 or 10.0 scale?</summary>
+                    <p>Yes. Choose the maximum scale from the grading-scale menu. All semester GPA entries must use the
+                        same scale.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Why does the calculator need semester credits?</summary>
+                    <p>Credits determine the weight of each semester in the cumulative average. A 20-credit semester has
+                        more weight than a 12-credit semester.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Can I enter individual subject marks?</summary>
+                    <p>This calculator is specifically for semester GPA and semester credit totals. It does not convert
+                        individual subject marks into GPA.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Does every university in a country use the same grading scale?</summary>
+                    <p>No. Universities and programmes may use different grade-point scales, rounding and academic
+                        rules. Confirm the scale on your transcript.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Is the result an official CGPA?</summary>
+                    <p>No. It is an estimate based on the figures entered. Your university's official transcript and
+                        academic regulations take precedence.</p>
+                </details>
+
+                <details class="faq">
+                    <summary>Are my grades saved?</summary>
+                    <p>This version calculates in your browser and does not send GPA or credit entries to a website
+                        database. Entries are cleared when you refresh or close the page.</p>
+                </details>
+            </section>
+
+        </section>
+
+        <section class="page" id="page-about">
+            <article class="card article">
+                <span class="eyebrow">ABOUT OUR WEBSITE</span>
+                <h1>About Student CGPA Calculator Centre</h1>
+
+                <p>Our goal is to make cumulative grade calculations easier to understand and more accessible for
+                    students. Student CGPA Calculator Centre provides a focused online calculator for students who want
+                    to combine semester GPAs using credit hours.</p>
+
+                <p>Academic grading systems can feel complicated, especially when students track results across several
+                    semesters or study in another country. Students may need to review progress, understand how credits
+                    affect a cumulative average, or prepare questions before speaking with an academic adviser. This
+                    website aims to make that calculation clear and straightforward.</p>
+
+                <h2>Our purpose</h2>
+                <p>We focus on one core tool: a simple CGPA calculator. Select a grading scale, enter semester GPA and
+                    credit hours, add or remove semesters, and calculate a weighted cumulative average. The website is
+                    designed for desktop, tablet and mobile use.</p>
+
+                <h2>Who can use this calculator?</h2>
+                <ul>
+                    <li><b>University students:</b> review academic performance across completed semesters.</li>
+                    <li><b>College students:</b> understand how semester results and credits contribute to an average.</li>
+                    <li><b>International students:</b> work with several commonly used grading-scale maxima while
+                        checking institutional rules.</li>
+                    <li><b>Applicants:</b> make an informal estimate when planning academic applications. Official
+                        transcripts must be used for applications.</li>
+                </ul>
+
+                <h2>Our approach to accuracy</h2>
+                <p>The calculator uses a credit-weighted average. It does not claim that every university in a country
+                    uses an identical grading system. Country selection is a starting point; students should select the
+                    correct maximum scale and enter the GPA and credits shown by their institution.</p>
+
+                <h2>What this website does not do</h2>
+                <p>We do not issue academic grades, verify transcripts, provide official qualification equivalencies, or
+                    guarantee that a result will be accepted by a university, employer or scholarship provider. The
+                    result is an educational estimate based on the information entered.</p>
+
+                <h2>Our commitment</h2>
+                <p>We aim to keep the calculator understandable, explain the calculation method and improve the website
+                    when visitors identify errors or confusing information. We welcome constructive feedback about
+                    usability and grading-scale coverage.</p>
+
+                <h2>Get in touch</h2>
+                <p>For a question, correction or suggestion, visit our
+                    <a href="mailto:rajarabi310@gmail.com">rajarabi310@gmail.com</a>.
+                </p>
+            </article>
+        </section>
+
+        <section class="page" id="page-contact">
+            <article class="card article">
+                <span class="eyebrow">CONTACT</span>
+                <h1>Contact Us</h1>
+
+                <p>If you have any questions, suggestions, or feedback about Student CGPA Calculator Centre, you can
+                    contact us by email. We appreciate hearing from students and will review your message.</p>
+
+                <h2>Email</h2>
+                <p><a href="mailto:rajarabi310@gmail.com">rajarabi310@gmail.com</a></p>
+            </article>
+        </section>
+
+        <section class="page" id="page-privacy">
+            <article class="card article">
+                <span class="eyebrow">WEBSITE INFORMATION</span>
+                <h1>Privacy Policy</h1>
+                <div class="updated">Last updated: December 3, 2026</div>
+
+                <p>This Privacy Policy explains how Student CGPA Calculator Centre ("we", "our" or "us") handles
+                    information when you visit and use this website. It describes the information used, why it may be
+                    processed and the choices available to visitors.</p>
+
+                <h2>1. Information entered into the calculator</h2>
+                <p>The CGPA calculator is designed to run in your web browser. Semester GPAs, credit-hour values and the
+                    country or grading-scale selection are processed locally by the calculator code. In this version,
+                    calculator entries are not transmitted to our website server and are not stored in an account or
+                    database. Entries may be lost when you refresh or close the page.</p>
+
+                <h2>2. Information collected automatically</h2>
+                <p>When you visit a website, basic technical information may be processed by the hosting provider to
+                    deliver and secure the website. Depending on the hosting configuration, this may include an IP
+                    address, browser type, device information, requested page, date and time of a request, and error or
+                    security logs. We do not use calculator inputs to identify you.</p>
+
+                <h2>3. Cookies and similar technologies</h2>
+                <p>The calculator does not use cookies to save semester GPA or credit-hour entries. If Google AdSense or
+                    another advertising service is enabled, Google and its advertising partners may place or read
+                    cookies in a visitor's browser, use web beacons or similar technologies, and process identifiers and
+                    technical information such as IP address and the page being viewed. These technologies may be used
+                    to serve and measure ads, limit repeated ads, detect invalid activity and, depending on the
+                    visitor's settings and applicable law, personalize advertising.</p>
+
+                <h2>4. Google AdSense and advertising</h2>
+                <p><strong>Current status:</strong> The advertisement areas in this website file are visual
+                    placeholders. Google AdSense ad code has not been included in this standalone file, so these
+                    placeholders do not themselves serve advertisements.</p>
+
+                <p><strong>When Google AdSense is connected:</strong> Third-party vendors, including Google, may use
+                    cookies to serve ads based on a visitor's prior visits to this website or other websites. Google's
+                    advertising cookies allow Google and its partners to serve ads based on visits to this site and/or
+                    other sites on the Internet. Ad delivery, reporting and personalization depend on Google's systems,
+                    the publisher's AdSense settings and the visitor's choices. Other advertising vendors or networks
+                    may also use cookies if they are enabled in the publisher's account; this policy must be updated to
+                    name those vendors and link to their privacy and opt-out information.</p>
+
+                <p>Visitors can manage Google's personalized advertising settings at
+                    <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.
+                    Information about how Google uses data on partner sites is available at
+                    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
+                        How Google uses information from sites or apps that use Google services
+                    </a>. Visitors may also review
+                    <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">YourAdChoices</a>
+                    for information about participating third-party advertising companies' choices.
+                </p>
+
+                <p>Where consent is required by applicable law or Google's policies, the website owner must implement an
+                    appropriate consent mechanism before serving the relevant advertising technologies. The exact
+                    consent platform, ad-personalization choices, and additional ad vendors will be confirmed and
+                    disclosed after the AdSense account and ad settings are configured.</p>
+
+                <h2>5. Analytics</h2>
+                <p>This version does not include an analytics script by default. If an analytics provider is added
+                    later, it may process information about visits, device and browser characteristics, page
+                    interactions and approximate location derived from technical data. This policy should then be
+                    updated to identify the provider and explain applicable choices.</p>
+
+                <h2>6. Contact messages</h2>
+                <p>If you contact us by email, we receive the information you choose to include, such as your email
+                    address and message. We use it to respond to your enquiry, handle feedback or address a reported
+                    issue. Please do not send passwords, sensitive personal information or confidential academic
+                    documents through an ordinary email message.</p>
+
+                <h2>7. How information may be shared</h2>
+                <p>We do not sell GPA or credit-hour values entered into the calculator. Technical information may be
+                    processed by the hosting provider to deliver and protect the website. If advertising, analytics,
+                    email or other third-party services are used, information may be processed by those providers as
+                    necessary to provide their services. This policy should be updated when such services are
+                    implemented.</p>
+
+                <h2>8. Data retention</h2>
+                <p>Calculator entries are not stored by this website in the current version. Technical logs, if
+                    maintained by the hosting provider, are retained according to that provider's configuration. Email
+                    correspondence is retained only as long as reasonably needed to respond, maintain records or meet
+                    applicable obligations.</p>
+
+                <h2>9. Data security</h2>
+                <p>We take reasonable steps appropriate to an informational website, but no internet transmission or
+                    storage method can be guaranteed completely secure. Do not submit confidential information through
+                    an ordinary contact message.</p>
+
+                <h2>10. Children's privacy</h2>
+                <p>This website is a general educational tool and is not designed to collect personal information from
+                    children. The calculator can be used without creating an account or submitting personal details.</p>
+
+                <h2>11. Links to other websites</h2>
+                <p>Our pages may link to third-party websites for reference or convenience. We do not control those
+                    websites and are not responsible for their content, security or privacy practices. Review the
+                    privacy policy of any external website you visit.</p>
+
+                <h2>12. Your choices and privacy rights</h2>
+                <p>Depending on where you live, you may have rights to request access to, correction of or deletion of
+                    personal information held about you, or to object to certain processing. To make a privacy enquiry,
+                    email us at <a href="mailto:rajarabi310@gmail.com">rajarabi310@gmail.com</a>. We may need to verify
+                    your request before responding.</p>
+
+                <h2>13. Changes to this policy</h2>
+                <p>We may update this policy when the website changes, new services are introduced or legal requirements
+                    change. The revised version will be published here with an updated date. Please review it
+                    periodically.</p>
+
+                <h2>14. Contact us</h2>
+                <p>For questions about this policy or our handling of information, email us at
+                    <a href="mailto:rajarabi310@gmail.com">rajarabi310@gmail.com</a>.
+                </p>
+
+                <div class="warning">
+                    Before launch: Google AdSense is not connected in this HTML file yet. After connecting it, verify
+                    the actual AdSense ad-personalization settings, configure a Google-certified consent management
+                    platform where required (including for users in the EEA, UK and Switzerland), list any additional
+                    advertising vendors, and update this policy to match the services actually enabled. Also add the
+                    website owner’s real contact email and hosting/analytics details. This draft is informational and
+                    is not legal advice.
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="foot">
+
+            <div>
+                <strong>Student CGPA Calculator Centre</strong>
+                <p>A focused online tool to calculate cumulative GPA from semester GPA and credit hours. Always confirm
+                    your university's official grading rules.</p>
+            </div>
+
+            <div>
+                <h4>WEBSITE</h4>
+                <div class="footlinks">
+                    <a href="#home" data-page="home">Home</a>
+                    <a href="#calculator" data-page="home">CGPA Calculator</a>
+                    <a href="#about" data-page="about">About Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>INFORMATION</h4>
+                <div class="footlinks">
+                    <a href="#privacy" data-page="privacy">Privacy Policy</a>
+                    <a href="#contact" data-page="contact">Contact Us</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copy">
+            © <span id="year"></span> Student CGPA Calculator Centre. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const data = {
+            Pakistan: [4, .01, "Pakistan commonly uses a 4.00 GPA framework. Grade bands and academic rules can differ between universities."],
+            India: [10, .01, "A 10-point CGPA scale is used by many Indian institutions. The exact conversion and calculation rules depend on the university."],
+            Bangladesh: [4, .01, "A 4.00 GPA scale is widely used in Bangladesh. Check the official grading table of your institution."],
+            China: [100, .1, "Some Chinese institutions use percentage or 100-point marks; others use GPA conversions. This calculates a weighted mark average, not a universal Chinese GPA."],
+            Japan: [4, .01, "A 4.00 maximum is an example. Some Japanese institutions use a 4.3 maximum or different grade-point rules."],
+            Australia: [7, .01, "A 7.00 GPA scale is used by many Australian institutions, but grading conventions vary."],
+            "United States": [4, .01, "A 4.00 GPA is common in the United States. Plus/minus grades and credit policies vary."],
+            Canada: [4, .01, "A 4.00 scale is one common Canadian example. Some institutions use 4.3, 4.33, percentages or letter grades."],
+            Germany: [5, .01, "German grading commonly uses a reverse 1.0–5.0 scale: lower is better, 1.0 is highest and 4.0 is commonly a pass. Confirm institutional rules."],
+            France: [20, .1, "A 0–20 marks scale is common, with 10 often used as a pass threshold. Result remains out of 20."],
+            "United Kingdom": [100, .1, "UK degree classifications use percentage bands and programme rules. This calculates a weighted percentage, not an official degree classification."],
+            Italy: [30, .1, "Italian university exams commonly use 0–30, with 18 often the pass mark. Final degree marks may use another scale."],
+            Netherlands: [10, .1, "A 1–10 scale is common. Pass thresholds and rounding rules can vary."],
+            Spain: [10, .1, "A 0–10 scale is commonly used. Enter the numeric semester result shown by your institution."],
+            Switzerland: [6, .1, "A 1–6 scale is common, with 6 highest and 4 often the pass threshold. Check university rules."],
+            Ireland: [100, .1, "This option calculates a weighted percentage. Degree classifications and grading rules depend on the institution."],
+            Norway: [5, 1, "Norwegian universities commonly use A–F. This numeric helper is not a national GPA; use a mapping only if your institution provides one."],
+            Sweden: [5, 1, "Swedish universities use institution-dependent grading. This numeric helper is not a national GPA; use your university's own mapping."]
+        };
+
+        const country = document.getElementById("country"),
+            scale = document.getElementById("scale"),
+            rows = document.getElementById("rows"),
+            result = document.getElementById("result");
+
+        let count = 0;
+
+        function updateScale() {
+            const d = data[country.value];
+
+            scale.innerHTML = "";
+
+            [d[0], 4, 5, 7, 10]
+                .filter((x, i, a) => a.indexOf(x) === i)
+                .sort((a, b) => a - b)
+                .forEach(x => {
+                    let o = document.createElement("option");
+                    o.value = x;
+                    o.textContent = x + " maximum";
+
+                    if (x === d[0]) o.selected = true;
+
+                    scale.appendChild(o);
+                });
+
+            document.getElementById("scaleNote").innerHTML =
+                "<strong>" + country.value + ":</strong> " + d[2] +
+                "<br><span>Selected maximum: " +
+                Number(scale.value).toFixed(2) + "</span>";
+
+            rows.querySelectorAll(".gpa").forEach(x => {
+                x.max = scale.value;
+                x.step = d[1];
+            });
+
+            result.classList.remove("show");
+        }
+
+        function addRow(g = "", c = "15") {
+            count++;
+
+            let r = document.createElement("div");
+            r.className = "sem";
+
+            r.innerHTML =
+                '<div><div class="semname">Semester ' + count +
+                '</div><label>Semester GPA</label><input class="gpa" type="number" min="0" max="' +
+                scale.value + '" step="' + data[country.value][1] +
+                '" placeholder="0 to ' + scale.value + '" value="' + g +
+                '"></div><div><label>Semester credits</label><input class="credits" type="number" min=".5" max="100" step=".5" placeholder="e.g. 15" value="' +
+                c + '"></div><div class="delwrap"><button class="btn del" type="button">Delete</button></div>';
+
+            r.querySelector(".del").onclick = () => {
+                r.remove();
+                renumber();
+                result.classList.remove("show");
+            };
+
+            rows.appendChild(r);
+        }
+
+        function renumber() {
+            count = 0;
+
+            rows.querySelectorAll(".sem").forEach(r => {
+                r.querySelector(".semname").textContent =
+                    "Semester " + (++count);
+            });
+        }
+
+        function calculate() {
+            let total = 0,
+                credits = 0,
+                items = [...rows.querySelectorAll(".sem")],
+                max = +scale.value;
+
+            if (!items.length) {
+                alert("Add at least one semester.");
+                return;
+            }
+
+            for (let i = 0; i < items.length; i++) {
+                let g = items[i].querySelector(".gpa").value,
+                    c = items[i].querySelector(".credits").value;
+
+                if (g === "" || c === "") {
+                    alert("Enter GPA and credits for Semester " + (i + 1) + ".");
+                    return;
+                }
+
+                g = +g;
+                c = +c;
+
+                if (!Number.isFinite(g) || g < 0 || g > max) {
+                    alert("Semester " + (i + 1) + " GPA must be between 0 and " + max + ".");
+                    return;
+                }
+
+                if (!Number.isFinite(c) || c <= 0 || c > 100) {
+                    alert("Enter valid credits for Semester " + (i + 1) + ".");
+                    return;
+                }
+
+                total += g * c;
+                credits += c;
+            }
+
+            document.getElementById("rnum").textContent =
+                (total / credits).toFixed(2);
+
+            document.getElementById("rinfo").textContent =
+                items.length + " semesters · " +
+                credits.toFixed(1) + " total credits · maximum scale " + max;
+
+            result.classList.add("show");
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+        country.onchange = updateScale;
+
+        scale.onchange = () => {
+            rows.querySelectorAll(".gpa").forEach(x => {
+                x.max = scale.value;
+            });
+
+            document.getElementById("scaleNote").innerHTML =
+                "<strong>" + country.value + ":</strong> " +
+                data[country.value][2] +
+                "<br><span>Selected maximum: " +
+                Number(scale.value).toFixed(2) + "</span>";
+
+            result.classList.remove("show");
+        };
+
+        document.getElementById("add").onclick = () => addRow();
+
+        document.getElementById("calc").onclick = calculate;
+
+        document.getElementById("reset").onclick = () => {
+            rows.innerHTML = "";
+            count = 0;
+            addRow("", "15");
+            addRow("", "15");
+            result.classList.remove("show");
+        };
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        updateScale();
+
+        addRow("3.50", "15");
+        addRow("3.80", "18");
+
+        function showPage(n) {
+            document.querySelectorAll(".page").forEach(p =>
+                p.classList.remove("active")
+            );
+
+            (
+                document.getElementById("page-" + n) ||
+                document.getElementById("page-home")
+            ).classList.add("active");
+
+            document.querySelectorAll("[data-page]").forEach(a =>
+                a.classList.toggle("active", a.dataset.page === n)
+            );
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            if (n === "home" && location.hash === "#calculator") {
+                setTimeout(() =>
+                    document.getElementById("calculator").scrollIntoView({
+                        behavior: "smooth"
+                    }), 120);
+            }
+        }
+
+        document.querySelectorAll("[data-page]").forEach(a =>
+            a.addEventListener("click", e => {
+                e.preventDefault();
+
+                let n = a.dataset.page;
+
+                history.pushState(
+                    { page: n },
+                    "",
+                    a.getAttribute("href")
+                );
+
+                showPage(n);
+
+                if (a.getAttribute("href") === "#calculator") {
+                    setTimeout(() =>
+                        document.getElementById("calculator").scrollIntoView({
+                            behavior: "smooth"
+                        }), 120);
+                }
+            })
+        );
+
+        window.onpopstate = () => {
+            let h = location.hash.slice(1);
+
+            showPage(
+                ["about", "privacy", "contact"].includes(h)
+                    ? h
+                    : "home"
+            );
+        };
+    </script>
+
+</body>
+</html>
